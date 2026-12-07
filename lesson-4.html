@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>七上英语第4课 · You and Me（一）be 动词与人称代词</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      :root {
+        --bg: #f4f1fd;
+        --bg-grid: rgba(124, 58, 237, 0.07);
+        --card: #ffffff;
+        --ink: #251a3e;
+        --ink-soft: #5f5484;
+        --line: #ddd2f5;
+        --blue: #7c3aed;
+        --blue-deep: #6d28d9;
+        --blue-dark: #4c1d95;
+        --sky: #ede9fd;
+        --sky-2: #ded2fc;
+        --good: #15803d;
+        --good-bg: #e7f6ec;
+        --bad: #dc2626;
+        --bad-bg: #fdecec;
+        --warn: #b45309;
+        --warn-bg: #fdf3e0;
+        --warn-line: #f0c169;
+        --star: #f59e0b;
+        --star-off: #cbd5e1;
+        --shadow: 0 10px 28px rgba(109, 40, 217, 0.13);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #140f24;
+          --bg-grid: rgba(167, 139, 250, 0.09);
+          --card: #1f1838;
+          --ink: #f1ebfd;
+          --ink-soft: #b6aad9;
+          --line: #3b2d63;
+          --blue: #a78bfa;
+          --blue-deep: #c4b5fd;
+          --blue-dark: #ddd6fe;
+          --sky: #2a2150;
+          --sky-2: #372a6b;
+          --good: #4ade80;
+          --good-bg: #123324;
+          --bad: #f87171;
+          --bad-bg: #3a1a1a;
+          --warn: #fbbf24;
+          --warn-bg: #33270e;
+          --warn-line: #92600f;
+          --star-off: #4a3a75;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--bg-grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+        background-size: 26px 26px;
+        line-height: 1.65;
+      }
+      .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+      .screen { display: none; }
+      .screen.active { display: block; animation: fadein .25s ease; }
+      @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+      @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- 首页 ---------- */
+      .crumb {
+        display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+        color: var(--blue-deep); background: var(--sky); border: 1px solid var(--line);
+        padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+      }
+      h1 { font-size: 30px; line-height: 1.3; margin: 0 0 6px; font-weight: 800; }
+      h1 .lesson { color: var(--blue); }
+      .subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 22px; }
+
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .card h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .card h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--blue); }
+      .keypoints { list-style: none; margin: 0; padding: 0; }
+      .keypoints li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+      .keypoints li:first-child { border-top: none; padding-top: 2px; }
+      .keypoints .kn {
+        flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .keypoints b { color: var(--blue-deep); }
+
+      .howto { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+      .howto span {
+        font-size: 13px; color: var(--ink-soft); background: var(--card);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+      }
+      .howto span b { color: var(--ink); }
+
+      .btn {
+        display: block; width: 100%; border: none; cursor: pointer;
+        background: var(--blue); color: #fff; font-size: 17px; font-weight: 700;
+        padding: 14px 20px; border-radius: 14px; font-family: inherit;
+        transition: background .15s ease, transform .1s ease;
+      }
+      .btn:hover { background: var(--blue-deep); }
+      .btn:active { transform: scale(.985); }
+      .btn:disabled { background: var(--star-off); cursor: not-allowed; }
+      .btn.ghost { background: var(--card); color: var(--blue-deep); border: 1.5px solid var(--blue); }
+      .btn.ghost:hover { background: var(--sky); }
+
+      /* ---------- 答题页 ---------- */
+      .progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 8px; }
+      .progress-head .lvl { font-weight: 700; font-size: 16px; }
+      .progress-head .score { color: var(--ink-soft); }
+      .progress-head .score b { color: var(--good); }
+      .bar { height: 10px; background: var(--sky-2); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+      .bar i { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width .35s ease; width: 0; }
+      @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+      .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+      .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+        color: #fff; background: var(--blue); border-radius: 6px; padding: 3px 10px; margin-bottom: 12px;
+      }
+      .tag.t-story { background: #9333ea; }
+      .tag.t-find { background: #7e22ce; }
+      .tag.t-gen { background: #6d28d9; }
+      .tag.t-trap { background: #5b21b6; }
+      .stem { font-size: 18px; font-weight: 600; line-height: 1.6; margin: 0 0 18px; }
+      .stem .hl { color: var(--blue-deep); }
+
+      .options { display: grid; gap: 10px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; font-size: 16.5px; font-family: inherit; color: var(--ink); cursor: pointer;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .opt:hover:not(:disabled) { border-color: var(--blue); background: var(--sky); }
+      .opt .letter {
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center;
+        font-size: 14px; font-weight: 700; color: var(--ink-soft);
+      }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.right { border-color: var(--good); background: var(--good-bg); }
+      .opt.right .letter { background: var(--good); border-color: var(--good); color: #fff; }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .opt.dim { opacity: .55; }
+
+      /* 填空 */
+      .fillrow { display: flex; gap: 10px; align-items: stretch; }
+      .fillrow input {
+        flex: 1; min-width: 0; font-size: 20px; padding: 10px 14px; font-family: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink);
+      }
+      .fillrow input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .fillrow .unit { align-self: center; font-size: 18px; font-weight: 600; }
+      .fillrow .btn { width: auto; padding: 10px 22px; font-size: 16px; }
+      .fill-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px; }
+
+      /* 分类 / 判断 */
+      .cls-row, .jd-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+        background: var(--card);
+      }
+      .cls-row.bad-row, .jd-row.bad-row { border-color: var(--bad); background: var(--bad-bg); }
+      .cls-row.ok-row, .jd-row.ok-row { border-color: var(--good); background: var(--good-bg); }
+      .cls-num { font-size: 20px; font-weight: 700; min-width: 52px; }
+      .jd-text { flex: 1 1 100%; font-size: 16px; font-weight: 600; }
+      .seg { display: flex; gap: 6px; margin-left: auto; }
+      .seg button {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 9px; padding: 6px 14px; font-size: 15px; font-weight: 600;
+        font-family: inherit; cursor: pointer; min-height: 2.75rem; min-width: 3.4rem;
+      }
+      .seg button.sel { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .seg button:disabled { cursor: default; }
+      .row-verdict { font-size: 13.5px; font-weight: 700; width: 100%; display: none; }
+      .row-verdict.show { display: block; }
+      .row-verdict.ok { color: var(--good); }
+      .row-verdict.no { color: var(--bad); }
+
+      /* 反馈 */
+      .feedback { display: none; margin-top: 18px; border-radius: 12px; padding: 16px; }
+      .feedback.show { display: block; animation: fadein .25s ease; }
+      .feedback.ok { background: var(--good-bg); border: 1px solid var(--good); }
+      .feedback.no { background: var(--bad-bg); border: 1px solid var(--bad); }
+      .fb-title { font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+      .feedback.ok .fb-title { color: var(--good); }
+      .feedback.no .fb-title { color: var(--bad); }
+      .fb-explain { font-size: 15px; margin: 0 0 10px; }
+      .fb-explain b { font-weight: 700; }
+      .fb-pitfall {
+        font-size: 14.5px; font-weight: 600; color: var(--warn);
+        background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 9px; padding: 9px 12px; margin: 0;
+      }
+      .next-zone { margin-top: 16px; display: none; }
+      .next-zone.show { display: block; }
+
+      /* ---------- 结算页 ---------- */
+      .stars { text-align: center; font-size: 52px; letter-spacing: 8px; line-height: 1.2; margin: 6px 0 2px; }
+      .stars .on { color: var(--star); }
+      .stars .off { color: var(--star-off); }
+      .result-title { text-align: center; font-size: 24px; font-weight: 800; margin: 4px 0; }
+      .result-sub { text-align: center; color: var(--ink-soft); font-size: 15px; margin: 0 0 20px; }
+      .result-sub b { color: var(--ink); font-size: 18px; }
+      .wrongbook h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .wrongbook h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--bad); }
+      .wrong-item { border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--card); }
+      .wrong-item .wq { font-weight: 700; font-size: 15.5px; margin: 0 0 8px; }
+      .wrong-item p { margin: 4px 0; font-size: 14.5px; }
+      .wrong-item .mine { color: var(--bad); }
+      .wrong-item .right-ans { color: var(--good); font-weight: 600; }
+      .wrong-item .pit { color: var(--warn); font-weight: 600; }
+      .all-right { text-align: center; font-size: 16px; padding: 18px 0 6px; }
+      .result-btns { display: grid; gap: 10px; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ① 首页 -->
+      <section class="screen active" id="screen-home">
+        <span class="crumb">Unit 1 · You and Me</span>
+        <h1>七年级上册 · 英语闯关<br /><span class="lesson">第 4 课 You and Me（一）be 动词与人称代词</span></h1>
+        <p class="subtitle">12 关闯过去，am、is、are 各回各家，人称代词和缩写也不再混。里面有两道题是程序现场从本课主语库里抽的，每次打开抽到的主语都不一样，背答案没用，得真会配。</p>
+
+        <div class="card">
+          <h2>本课重点</h2>
+          <ul class="keypoints">
+            <li><span class="kn">1</span><span>be 动词三兄弟分工：<b>I 配 am，he / she / it 配 is，you / we / they 配 are</b>，看主语对号入座。</span></li>
+            <li><span class="kn">2</span><span>人称代词主格七个：<b>I、you、he、she、it、we、they</b>，它们站在句首当主语，说明「谁」怎么样。</span></li>
+            <li><span class="kn">3</span><span>缩写要记牢：<b>I'm、you're、he's、she's、it's、we're、they're</b>，中间的小撇号不能丢。</span></li>
+            <li><span class="kn">4</span><span>介绍自己和他人：<b>I am …；This is …；He is … / She is …</b>，friend、teacher、student、classmate 都是常用词。</span></li>
+          </ul>
+        </div>
+
+        <div class="howto">
+          <span>共 <b>12 关</b></span>
+          <span>选择 · 填空 · 分类 · 判断</span>
+          <span>每题都有<b>解析 + 易错点</b></span>
+          <span>错题自动进<b>错题本</b></span>
+        </div>
+
+        <button class="btn" id="btn-start">开始闯关 →</button>
+      </section>
+
+      <!-- ② 答题页 -->
+      <section class="screen" id="screen-quiz">
+        <div class="progress-head">
+          <span class="lvl" id="progress-level">第 1 / 12 关</span>
+          <span class="score">已答对 <b id="progress-score">0</b> 题</span>
+        </div>
+        <div class="bar"><i id="progress-bar"></i></div>
+        <div class="qcard" id="qcard"></div>
+      </section>
+
+      <!-- ③ 结算页 -->
+      <section class="screen" id="screen-result">
+        <div class="card">
+          <div class="stars" id="stars"></div>
+          <p class="result-title" id="result-title"></p>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="wrongbook" id="wrongbook"></div>
+          <div class="result-btns">
+            <button class="btn" id="btn-replay">再玩一次</button>
+            <button class="btn ghost" id="btn-home">回到首页</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      "use strict";
+      var LETTERS = ["A", "B", "C", "D"];
+      var state = { idx: 0, correct: 0, wrong: [], questions: [] };
+      var DONE_TEXT = "第 4 课《You and Me（一）be 动词与人称代词》拿下！";
+
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      /* ============ 题目（Q5、Q8 每次打开随机生成） ============ */
+      function buildQuestions() {
+        var bePool = [
+          { s: "I", be: "am" },
+          { s: "He", be: "is" },
+          { s: "She", be: "is" },
+          { s: "It", be: "is" },
+          { s: "You", be: "are" },
+          { s: "We", be: "are" },
+          { s: "They", be: "are" }
+        ];
+        var bp = bePool[randInt(0, bePool.length - 1)];
+        var bans = bp.be === "am" ? 0 : bp.be === "is" ? 1 : 2;
+        var fillPool = [
+          { s: "I", be: "am" },
+          { s: "My teacher", be: "is" },
+          { s: "Tom", be: "is" },
+          { s: "It", be: "is" },
+          { s: "We", be: "are" },
+          { s: "They", be: "are" },
+          { s: "You", be: "are" }
+        ];
+        var fp = fillPool[randInt(0, fillPool.length - 1)];
+        return [
+          {
+            tag: "语法 · 选择", cls: "",
+            stem: "She ___ my good friend. 空格里应该填哪个 be 动词？",
+            kind: "choice",
+            options: ["am", "is", "are", "be"],
+            answer: 1,
+            explain: "She 是第三人称单数，be 动词要用 is，所以是 She is my good friend. 先看主语是谁，再选 am、is、are，这是 be 动词题的固定套路。",
+            pitfall: "易错：he、she、it 后面一律跟 is，别被后面的 friend 带去选 are。"
+          },
+          {
+            tag: "词汇 · 选择", cls: "",
+            stem: "单词 classmate 的中文意思是什么？",
+            kind: "choice",
+            options: ["老师", "学生", "同班同学", "朋友"],
+            answer: 2,
+            explain: "classmate 由 class（班级）和 mate（伙伴）拼成，意思就是「同班同学」。teacher 是老师，student 是学生，friend 是朋友，别混了。",
+            pitfall: "易错：classmate 强调「同班」，普通的 friend 不一定是同班同学。"
+          },
+          {
+            tag: "对话 · 选择", cls: "t-story",
+            stem: "向同学介绍新朋友 Tom，下面哪句最合适？",
+            kind: "choice",
+            options: ["This is my friend, Tom.", "He are my friend, Tom.", "I is Tom.", "You is my friend, Tom."],
+            answer: 0,
+            explain: "介绍别人时用 This is …，后面跟要介绍的人：This is my friend, Tom. 其余三句的 be 动词都配错了，he 配 is，I 配 am，you 配 are。",
+            pitfall: "易错：介绍他人先想句型 This is …，再检查 be 动词配得对不对。"
+          },
+          {
+            tag: "程序出题 · 语法", cls: "t-gen",
+            stem: "程序抽到了主语 " + bp.s + "：___ a student. 它应该配哪个 be 动词？",
+            kind: "choice",
+            options: ["am", "is", "are", "be"],
+            answer: bans,
+            explain: "这道题的主语是程序现场随机抽的。这次抽到的是 " + bp.s + "，它配 " + bp.be + "。口诀再念一遍：I 用 am，单数用 is，you 和复数用 are。",
+            pitfall: "易错：抽到的主语每次都变，只能靠口诀现场判断，不能背位置。"
+          },
+          {
+            tag: "程序出题 · 填空", cls: "t-gen",
+            stem: "程序抽到了主语：" + fp.s + " ___ in Class 1. 请填上它要配的 be 动词。",
+            kind: "fill",
+            unit: "",
+            note: "只能填 am、is、are 中的一个，大小写不用管。",
+            fillAnswer: fp.be,
+            fillAnswerText: fp.be,
+            explain: "这次程序抽到的主语是 " + fp.s + "，它要配的 be 动词是 " + fp.be + "。判断顺序永远一样：先认主语是第几人称、是单数还是复数，再对号入座。",
+            pitfall: "易错：My teacher、Tom 这种单数名词短语跟 he、she 一样，都配 is。"
+          },
+          {
+            tag: "拼写 · 选择", cls: "",
+            stem: "缩写 They're 是由哪两个词缩合而成的？",
+            kind: "choice",
+            options: ["They is", "They am", "They are", "Them are"],
+            answer: 2,
+            explain: "They 配 are，所以 They're 就是 They are 的缩写，意思是「他们是」。缩写只是把 be 动词的第一个字母换成了小撇号，搭配关系不变。",
+            pitfall: "易错：先还原再判断——They're 还原成 They are，读着顺就是对的。"
+          },
+          {
+            tag: "分类 · 互动", cls: "",
+            stem: "把 6 个人称代词按它们所配的 be 动词分类：每个词配「am」「is」还是「are」，全选完再提交。",
+            kind: "classify",
+            cats: ["配 am", "配 is", "配 are"],
+            items: [
+              { text: "I", cat: "配 am" },
+              { text: "he", cat: "配 is" },
+              { text: "you", cat: "配 are" },
+              { text: "she", cat: "配 is" },
+              { text: "they", cat: "配 are" },
+              { text: "it", cat: "配 is" }
+            ],
+            rightText: "I 配 am；he、she、it 配 is；you、they 配 are",
+            explain: "分类的钥匙就是口诀：I 是独一份，配 am；he、she、it 都是第三人称单数，配 is；you 和 they 配 are。六个词分完，be 动词的地图就全了。",
+            pitfall: "易错：you 是个例外——不管指一个人还是几个人，都配 are。"
+          },
+          {
+            tag: "快速判断", cls: "",
+            stem: "三句话，逐句判断对错，全选完再提交。",
+            kind: "judge",
+            items: [
+              { text: "① I'm 是 I am 的缩写。", answer: true },
+              { text: "② They is my classmates. 这句话是对的。", answer: false },
+              { text: "③ 介绍同学时可以说 This is my friend.", answer: true }
+            ],
+            rightText: "①对 ②错 ③对",
+            explain: "逐句看：① 对，I'm 就是 I am 的缩写，小撇号顶替了字母 a。② 错，they 是复数要配 are，应说 They are my classmates。③ 对，This is my friend 是介绍他人的标准句型。",
+            pitfall: "易错：第 ② 句错在 is——看到 they，先把 are 备好。"
+          },
+          {
+            tag: "对话 · 选择", cls: "t-story",
+            stem: "— This is my teacher, Miss Wang. — 你最合适的回应是？",
+            kind: "choice",
+            options: ["I am a student.", "Nice to meet you, Miss Wang.", "He is my friend.", "You are my classmate."],
+            answer: 1,
+            explain: "别人向你介绍老师，你要向被介绍的人打招呼：Nice to meet you, Miss Wang. 其他三句都是在介绍别的事，跟这个场合对不上。",
+            pitfall: "易错：被介绍时回应的是「新认识的人」，别自顾自介绍自己。"
+          },
+          {
+            tag: "找茬 · 选择", cls: "t-find",
+            stem: "下面四句里有一句 be 动词用错了，是哪一句？",
+            kind: "choice",
+            options: ["I am Tom.", "She is my teacher.", "We is classmates.", "They are students."],
+            answer: 2,
+            explain: "We 是复数，要配 are，所以 We is classmates 错了，应改成 We are classmates。其余三句：I 配 am，she 配 is，they 配 are，全都正确。",
+            pitfall: "易错：we 和 they 都是复数，见到它们就把 is 划掉，换成 are。"
+          },
+          {
+            tag: "语法 · 填空", cls: "",
+            stem: "I'm a student. 这里的 I'm 是哪个短语的缩写？请把完整形式写出来。",
+            kind: "fill",
+            unit: "",
+            note: "写两个词，大小写不用管，词之间留一个空格。",
+            fillAnswer: "I am",
+            fillAnswerText: "I am",
+            explain: "I'm 是 I am 的缩写：I 是主格代词「我」，am 是它专配的 be 动词。读句子卡壳时，先把缩写还原成完整形式，意思一下就清楚了。",
+            pitfall: "易错：缩写的小撇号代表省掉的字母，I'm 省掉的是 am 里的 a。"
+          },
+          {
+            tag: "综合 · 选择", cls: "",
+            stem: "下面哪一句完全正确，可以直接抄进自我介绍？",
+            kind: "choice",
+            options: ["He are my classmate.", "They are my classmates.", "She am my friend.", "We is students."],
+            answer: 1,
+            explain: "They 是复数配 are，They are my classmates 完全正确。其他三句都配错了：he 要配 is，she 要配 is，we 要配 are。",
+            pitfall: "易错：综合题就查一件事——每个主语和它的 be 动词对上号没有。"
+          }
+        ];
+      }
+
+      /* ============ 屏幕切换 ============ */
+      function showScreen(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        document.getElementById(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function updateProgress() {
+        document.getElementById("progress-level").textContent = "第 " + (state.idx + 1) + " / 12 关";
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = (state.idx / 12 * 100) + "%";
+      }
+
+      function feedbackHTML(q, ok, extraHTML) {
+        return '<div class="feedback show ' + (ok ? "ok" : "no") + '">' +
+          '<p class="fb-title">' + (ok ? "✓ 答对了！" : "✗ 差一点，看看解析") + "</p>" +
+          (extraHTML || "") +
+          '<p class="fb-explain"><b>解析：</b>' + esc(q.explain) + "</p>" +
+          '<p class="fb-pitfall">' + esc(q.pitfall) + "</p></div>" +
+          '<div class="next-zone show"><button class="btn" id="btn-next">' +
+          (state.idx === 11 ? "看成绩 →" : "下一关 →") + "</button></div>";
+      }
+
+      function bindNext() {
+        document.getElementById("btn-next").addEventListener("click", function () {
+          state.idx++;
+          if (state.idx >= 12) { showResult(); }
+          else { updateProgress(); renderQuestion(); }
+        });
+      }
+
+      function recordWrong(q, mineText, rightText) {
+        state.wrong.push({ stem: q.stem, mine: mineText, right: rightText, explain: q.explain, pitfall: q.pitfall });
+      }
+
+      function finishQuestion(q, ok) {
+        if (ok) state.correct++;
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = ((state.idx + 1) / 12 * 100) + "%";
+      }
+
+      /* ============ 各题型渲染 ============ */
+      function renderQuestion() {
+        var q = state.questions[state.idx];
+        var box = document.getElementById("qcard");
+        var head = '<span class="tag ' + q.cls + '">' + esc(q.tag) + '</span><p class="stem">' + esc(q.stem) + "</p>";
+        if (q.kind === "choice") renderChoice(box, q, head);
+        else if (q.kind === "fill") renderFill(box, q, head);
+        else if (q.kind === "classify") renderClassify(box, q, head);
+        else if (q.kind === "judge") renderJudge(box, q, head);
+      }
+
+      function renderChoice(box, q, head) {
+        var html = head + '<div class="options">';
+        for (var i = 0; i < q.options.length; i++) {
+          html += '<button class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(q.options[i]) + "</span></button>";
+        }
+        html += '</div><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var opts = box.querySelectorAll(".opt");
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var picked = parseInt(btn.getAttribute("data-i"), 10);
+            var ok = picked === q.answer;
+            opts.forEach(function (b, j) {
+              b.disabled = true;
+              if (j === q.answer) b.classList.add("right");
+              else if (j === picked) b.classList.add("wrong");
+              else b.classList.add("dim");
+            });
+            if (!ok) recordWrong(q, q.options[picked], q.options[q.answer]);
+            finishQuestion(q, ok);
+            document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok);
+            bindNext();
+          });
+        });
+      }
+
+      function renderFill(box, q, head) {
+        box.innerHTML = head +
+          '<div class="fillrow"><input id="fill-input" type="text" inputmode="text" autocomplete="off" placeholder="输入你的答案" />' +
+          '<span class="unit">' + esc(q.unit) + '</span>' +
+          '<button class="btn" id="btn-fill">提交</button></div>' +
+          '<p class="fill-note">' + esc(q.note || "") + '</p><div id="fb-zone"></div>';
+        var input = document.getElementById("fill-input");
+        input.focus();
+        function submit() {
+          var raw = input.value.trim();
+          if (!raw) { input.focus(); return; }
+          var ok;
+          if (typeof q.fillAnswer === "number") {
+            var norm = raw.replace(/[−－–—]/g, "-").replace(/＋/g, "+").replace(/[℃元\s]/g, "");
+            var val = Number(norm);
+            ok = !isNaN(val) && val === q.fillAnswer;
+          } else {
+            ok = raw.toLowerCase().replace(/\s+/g, " ").trim() === String(q.fillAnswer).toLowerCase();
+          }
+          input.disabled = true;
+          document.getElementById("btn-fill").disabled = true;
+          if (!ok) recordWrong(q, raw + " " + q.unit, q.fillAnswerText);
+          finishQuestion(q, ok);
+          var extra = ok ? "" : '<p class="fb-explain">正确答案是 <b>' + esc(q.fillAnswerText) + "</b>。</p>";
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok, extra);
+          bindNext();
+        }
+        document.getElementById("btn-fill").addEventListener("click", submit);
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+      }
+
+      function renderClassify(box, q, head) {
+        var cats = q.cats || ["正数", "负数", "0"];
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="cls-row" data-row="' + i + '"><span class="cls-num num">' + esc(item.text) + '</span><span class="seg">';
+          cats.forEach(function (c) {
+            html += '<button data-cat="' + c + '">' + c + "</button>";
+          });
+          html += '</span><span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部选完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".cls-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-cat");
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部选完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var mine = picked[i];
+            var okRow = mine === item.cat;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 分对了"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 分错了，应属于「" + item.cat + "」";
+              allOk = false;
+              mistakes.push(item.text + "：你选了「" + mine + "」，应为「" + item.cat + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), q.rightText || "");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      function renderJudge(box, q, head) {
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="jd-row" data-row="' + i + '"><span class="jd-text">' + esc(item.text) + '</span>' +
+            '<span class="seg"><button data-v="true">对</button><button data-v="false">错</button></span>' +
+            '<span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部判断完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".jd-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-v") === "true";
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部判断完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          var marks = ["①", "②", "③"];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var okRow = picked[i] === item.answer;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 判断正确"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 判断错了，这句是「" + (item.answer ? "对" : "错") + "」的";
+              allOk = false;
+              mistakes.push("第" + marks[i] + "句：你选了「" + (picked[i] ? "对" : "错") + "」，应为「" + (item.answer ? "对" : "错") + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), q.rightText || "①错 ②对 ③对");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      /* ============ 结算 ============ */
+      function showResult() {
+        document.getElementById("progress-bar").style.width = "100%";
+        var n = state.correct;
+        var starCount = n >= 11 ? 3 : n >= 8 ? 2 : n >= 5 ? 1 : 0;
+        var starsHTML = "";
+        for (var i = 0; i < 3; i++) starsHTML += '<span class="' + (i < starCount ? "on" : "off") + '">★</span>';
+        document.getElementById("stars").innerHTML = starsHTML;
+        var title = starCount === 3 ? "全关制霸，太稳了！" : starCount === 2 ? "闯关成功，就差一点满星" : starCount === 1 ? "过关了，错题再练练更稳" : "别灰心，看完错题本再战一局";
+        document.getElementById("result-title").textContent = title;
+        document.getElementById("result-sub").innerHTML = "本课共 12 关，你答对了 <b>" + n + "</b> 题";
+        var wb = document.getElementById("wrongbook");
+        if (state.wrong.length === 0) {
+          wb.innerHTML = '<p class="all-right">🎉 一道没错，错题本空空如也——' + DONE_TEXT + '</p>';
+        } else {
+          var html = "<h2>错题本（" + state.wrong.length + " 道）</h2>";
+          state.wrong.forEach(function (w, i) {
+            html += '<div class="wrong-item"><p class="wq">' + (i + 1) + ". " + esc(w.stem) + "</p>" +
+              '<p class="mine">你的答案：' + esc(w.mine) + "</p>" +
+              '<p class="right-ans">正确答案：' + esc(w.right) + "</p>" +
+              "<p><b>解析：</b>" + esc(w.explain) + "</p>" +
+              '<p class="pit">' + esc(w.pitfall) + "</p></div>";
+          });
+          wb.innerHTML = html;
+        }
+        showScreen("screen-result");
+      }
+
+      function startGame() {
+        state = { idx: 0, correct: 0, wrong: [], questions: buildQuestions() };
+        updateProgress();
+        renderQuestion();
+        showScreen("screen-quiz");
+      }
+
+      document.getElementById("btn-start").addEventListener("click", startGame);
+      document.getElementById("btn-replay").addEventListener("click", startGame);
+      document.getElementById("btn-home").addEventListener("click", function () { showScreen("screen-home"); });
+    </script>
+  </body>
+</html>
